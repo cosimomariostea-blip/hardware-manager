@@ -44,3 +44,27 @@ function InserisciInfoDispositivo() {
         archivio.push(dispositivo);
     }
 }
+
+/**
+ * Registra un nuovo intervento di manutenzione cercando il dispositivo tramite S/N.
+ * Se trovato, aggiorna lo stato del dispositivo in 'in manutenzione'.
+ * 
+ * @function Manutenzione
+ * @returns {void}
+ */
+function Manutenzione() {
+    const sn = Number(prompt('Inserisci il numero di serie (S/N) per la manutenzione: '));
+    const disp = archivio.find(device => device.nSerie === sn);
+
+    if (disp) {
+        const nota = prompt('Descrizione dell\'intervento tecnico: ');
+        const data = new Date().toLocaleDateString('it-IT');
+
+        disp.manutenzioni.push({ data, nota });
+        disp.stato = 'in manutenzione';
+        
+        console.log(`✅ Nota aggiunta a ${disp.nome}. Stato aggiornato.`);
+    } else {
+        console.log("❌ Errore: Nessun dispositivo trovato con questo numero di serie.");
+    }
+}
