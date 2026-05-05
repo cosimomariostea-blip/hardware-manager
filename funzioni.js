@@ -68,3 +68,21 @@ function Manutenzione() {
         console.log("❌ Errore: Nessun dispositivo trovato con questo numero di serie.");
     }
 }
+
+/**
+ * Filtra l'archivio in base allo stato operativo e stampa i risultati in tabella.
+ * 
+ * @function filtraStato
+ * @param {string} [statoPredefinito] - Opzionale, stato da filtrare direttamente.
+ * @returns {void}
+ */
+function filtraStato(statoPredefinito) {
+    const statoCercato = statoPredefinito || prompt('Inserisci lo stato da filtrare (attivo/guasto/in manutenzione): ');
+    const filtrati = archivio.filter(d => d.stato === statoCercato.toLowerCase());
+
+    if (filtrati.length > 0) {
+        console.table(filtrati);
+    } else {
+        console.log(`ℹ️ Nessun dispositivo trovato con stato: ${statoCercato}`);
+    }
+}
