@@ -86,3 +86,29 @@ function filtraStato(statoPredefinito) {
         console.log(`ℹ️ Nessun dispositivo trovato con stato: ${statoCercato}`);
     }
 }
+
+function esportaDati() {
+    try {
+        const dataJSON = JSON.stringify(archivio, null, 2);
+        fs.writeFileSync('inventario_hardware.json', dataJSON);
+        console.log("💾 Esportazione completata: 'inventario_hardware.json' è pronto.");
+    } catch (err) {
+        console.error("❌ Errore durante l'esportazione:", err.message);
+    }
+}
+
+/**
+ * Recupera l'intera lista dei dispositivi.
+ * @returns {Dispositivo[]} L'array contenente tutti i dispositivi in memoria.
+ */
+function ottieniArchivio() {
+    return archivio;
+}
+
+module.exports = {
+    InserisciInfoDispositivo,
+    Manutenzione,
+    filtraStato,
+    esportaDati,
+    ottieniArchivio
+};
